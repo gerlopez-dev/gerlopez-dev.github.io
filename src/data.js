@@ -1,0 +1,152 @@
+// Contenido del portafolio, tomado del CV. Edita aquí para actualizar el sitio.
+
+export const profile = {
+  name: 'Gerardo Alonso Lopez Gonzales',
+  shortName: 'Gerardo Lopez',
+  role: 'Desarrollador de Software · Coordinador Senior de TI',
+  location: 'Lima, Perú',
+  email: 'Gerardo9.8@hotmail.com',
+  github: 'https://github.com/gerlopez-dev',
+  // Pega aquí la URL de tu perfil (p. ej. https://www.linkedin.com/in/tu-usuario).
+  // Mientras esté vacía, el enlace no se muestra.
+  linkedin: '',
+  tagline:
+    'Construyo y mantengo aplicaciones web en producción: del requerimiento al despliegue, con backend en Python y Java EE, bases de datos y cloud.',
+}
+
+export const about = [
+  'Bachiller en Ingeniería de Sistemas (UPC) y titulado en Redes y Comunicaciones (TECSUP), con 2 años desarrollando y manteniendo aplicaciones web en producción y más de 7 años en TI.',
+  'Tengo experiencia en el ciclo completo de desarrollo: requerimientos, backend, base de datos, pruebas, despliegue y documentación. Desarrollé el backend de mi tesis con Python y FastAPI (APIs REST) y trabajo con MySQL y SQL Server en entornos productivos.',
+  'He trabajado con AWS (Lambda, API Gateway, S3) en proyectos académicos y manejo NGINX y Linux. Uso Git/GitHub en todos mis proyectos y herramientas de desarrollo asistido por IA en mi día a día.',
+]
+
+export const stats = [
+  { value: '7+', label: 'años en TI' },
+  { value: '10+', label: 'mejoras desplegadas end-to-end' },
+  { value: '67k', label: 'horas/mes automatizadas' },
+  { value: '110', label: 'usuarios administrados en 3 países' },
+]
+
+export const experience = [
+  {
+    company: 'Hapag-Lloyd Perú S.A.C.',
+    role: 'Coordinador Senior de TI / Analista Programador',
+    period: 'Jul. 2022 - Actualidad',
+    points: [
+      'Lidero el ciclo de vida completo de la aplicación web TICKETS (Java EE, MySQL, Payara): requerimientos con usuarios de negocio, desarrollo backend y frontend, pruebas (UAT), despliegue y documentación técnica.',
+      'Recuperé y estabilicé dos aplicaciones web heredadas sin documentación ni traspaso del autor original, resolviendo problemas de conectividad a base de datos y de configuración de entorno.',
+      'Desarrollé y desplegué más de 10 mejoras funcionales end-to-end: aprobación parcial de documentos, recuperación de contraseña con clave temporal, módulo de comunicados con vigencia, buscadores, filtros y rediseño del calendario de turnos.',
+      'Ejecuté cambios de esquema y scripts de migración y limpieza sobre MySQL y SQL Server en producción, validando con consultas de control previas al go-live.',
+      'Implementé el flujo de trabajo Git del equipo (rama estable más una rama por mejora, con pruebas antes del merge), incluyendo el saneamiento del repositorio y el retiro de credenciales expuestas.',
+      'Administro la integración entre sistemas internos y plataformas logísticas externas mediante el middleware FIS2 Bridge.',
+      'Administro identidades y recursos en Microsoft Azure / Entra ID y Microsoft 365 para 110 usuarios en Perú, Venezuela y Ecuador, coordinando en inglés con equipos regionales y proveedores.',
+    ],
+  },
+  {
+    company: 'Indra S.A.',
+    role: 'Analista de Mesa de Ayuda',
+    period: 'Jul. 2020 - Jun. 2022',
+    points: [
+      'Resolví ~35 tickets diarios de forma directa (~770/mes), manteniendo un SLA máximo de 10 minutos por incidente.',
+      'Gestioné ~70 tickets diarios (~1,540/mes) entre soporte, gestión de accesos y coordinación de incidentes con escalamiento oportuno.',
+      'Promovido a tareas de coordinación TI junto al supervisor: gestión de requerimientos y seguimiento de proyectos internos.',
+    ],
+  },
+  {
+    company: 'Hapag-Lloyd Perú S.A.C.',
+    role: 'Practicante de TI',
+    period: 'Jul. 2019 - Jun. 2020',
+    points: [
+      'Soporte técnico a usuarios internos, gestión de accesos en Active Directory e incidentes de infraestructura y conectividad.',
+      'Apoyo en la administración de redes LAN/WAN y mantenimiento de equipos.',
+    ],
+  },
+  {
+    company: 'Reparapp',
+    role: 'Técnico en Computadoras',
+    period: 'Jun. 2018 - Ago. 2018',
+    points: [
+      'Implementé un backup automatizado sobre servidor Linux para un cliente empresarial, reduciendo el riesgo de pérdida de datos.',
+      'Diagnóstico y resolución de fallas de hardware y software para clientes particulares y corporativos.',
+    ],
+  },
+]
+
+export const projects = [
+  {
+    title: 'Detección de fraude bancario con Machine Learning',
+    context: 'Tesis · UPC · 2025 - 2026',
+    description:
+      'Clasificación de transacciones electrónicas de una entidad bancaria peruana como fraudulentas o legítimas, comparando cuatro algoritmos de Machine Learning y sirviendo el modelo elegido mediante un backend en Python y FastAPI con APIs REST.',
+    highlights: [
+      'Comparación de LightGBM, XGBoost, Random Forest y Regresión Logística',
+      'LightGBM seleccionado como modelo final',
+      'Desarrollo en Visual Studio, Jupyter y Anaconda',
+      'Endpoints documentados y versionados en GitHub',
+    ],
+    tags: ['Python', 'FastAPI', 'LightGBM', 'XGBoost', 'Jupyter', 'Anaconda'],
+  },
+  {
+    title: 'Cartas de salida en línea',
+    context: 'Hapag-Lloyd Perú',
+    description:
+      'Módulo que digitalizó por completo un trámite antes presencial, dentro de la aplicación web TICKETS.',
+    highlights: [
+      'Máquina de estados por documento',
+      'Bandeja única con historial',
+      'Validaciones de negocio contra solicitudes duplicadas',
+    ],
+    tags: ['Java EE', 'JSF', 'MySQL', 'Payara'],
+  },
+  {
+    title: 'Portafolio de automatizaciones FIS2',
+    context: 'Hapag-Lloyd Perú · replicado en Latinoamérica',
+    description:
+      '13 automatizaciones sobre procesos críticos del sistema FIS2 que eliminaron más de 67,000 horas/mes de trabajo manual y redujeron errores de registro.',
+    highlights: [
+      'Algoritmos de validación y procesamiento de registros',
+      'Adoptado por otras filiales de Hapag-Lloyd en Latinoamérica',
+      'Menos errores de registro manual',
+    ],
+    tags: ['Visual Basic', 'VBA', 'Power Automate', 'Algoritmos'],
+  },
+  {
+    title: 'Aplicación web TICKETS',
+    context: 'Hapag-Lloyd Perú',
+    description:
+      'Responsable del ciclo de vida completo: requerimientos, backend, frontend, UAT, despliegue y documentación técnica, con más de 10 mejoras funcionales en producción.',
+    highlights: [
+      'Recuperación de contraseña con clave temporal',
+      'Comunicados con vigencia y calendario de turnos',
+      'Migraciones de esquema validadas antes del go-live',
+    ],
+    tags: ['Java EE', 'MySQL', 'Payara', 'Git'],
+  },
+]
+
+export const skills = [
+  {
+    group: 'Backend',
+    items: ['Python', 'FastAPI', 'APIs REST', 'Machine Learning', 'Java EE (JSP/JSF)', 'Visual Basic','Integraciones vía middleware'],
+  },
+  { group: 'Frontend', items: ['JavaScript', 'HTML5', 'CSS3', 'Angular', 'JSF / PrimeFaces'] },
+  { group: 'Bases de datos', items: ['MySQL', 'SQL Server', 'SQL (DDL/DML)', 'Procedimientos almacenados (stored procedures)', 'Scripts de migración'] },
+  { group: 'Cloud y SO', items: ['AWS (Lambda, API Gateway, S3, RDS) - académico', 'Azure / Entra ID', 'Linux'] },
+  { group: 'Herramientas', items: ['Git y GitHub', 'NGINX', 'Payara', 'VS Code', 'Visual Studio', 'Jupyter', 'Anaconda', 'NetBeans', 'MySQL Workbench', 'SQL Server Management Studio','Power Platform', 'IA para desarrollo'] },
+  { group: 'Metodologías', items: ['Scrum', 'Kanban', 'Jira', 'SDLC', 'UAT', 'Documentación técnica'] },
+  { group: 'Otros lenguajes', items: ['Kotlin (Android)', 'VBA', 'PowerShell'] },
+]
+
+export const education = [
+  { title: 'Ingeniería de Sistemas - Bachiller', place: 'UPC', period: '2024 - 2026' },
+  { title: 'Técnico en Redes y Comunicaciones', place: 'TECSUP', period: '2016 - 2019' },
+]
+
+export const certifications = [
+  'Service Desk Leader',
+]
+
+export const languages = [
+  { name: 'Español', level: 'Nativo' },
+  { name: 'Inglés', level: 'Avanzado - uso profesional diario' },
+]
