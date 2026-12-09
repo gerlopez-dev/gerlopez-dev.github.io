@@ -1,4 +1,4 @@
-// Íconos de tecnologías (Devicon, licencia MIT). Clave = texto exacto de la etiqueta en data.js.
+// Íconos de tecnologías (Devicon, licencia MIT). Clave = texto exacto de la etiqueta en src/content/es.js o en.js.
 // Las etiquetas sin ícono se muestran solo con texto.
 import python from 'devicon/icons/python/python-original.svg'
 import fastapi from 'devicon/icons/fastapi/fastapi-original.svg'
@@ -42,6 +42,8 @@ export const techIcons = {
   'SQL Server': sqlserver,
   'SQL Server Management Studio': sqlserver,
   'AWS (Lambda, API Gateway, S3, RDS) - académico': aws,
+  'AWS (Lambda, API Gateway, S3, RDS) - academic': aws,
+  'Git & GitHub': github,
   'Azure / Entra ID': azure,
   Linux: linux,
   Git: git,

@@ -1,33 +1,54 @@
-// Contenido del portafolio, tomado del CV. Edita aquí para actualizar el sitio.
+// Contenido en español, tomado del CV. Edita aquí para actualizar el sitio.
+// La versión en inglés está en en.js: mantén ambas con la misma estructura.
+import { contact } from './contact.js'
 
-export const profile = {
+const ui = {
+  htmlLang: 'es',
+  title: 'Gerardo Lopez - Desarrollador de Software',
+  nav: { about: 'Sobre mí', experience: 'Experiencia', projects: 'Proyectos', skills: 'Habilidades', contact: 'Contacto' },
+  skip: 'Saltar al contenido',
+  navLabel: 'Principal',
+  themeToLight: 'Activar modo claro',
+  themeToDark: 'Activar modo oscuro',
+  openMenu: 'Abrir menú',
+  closeMenu: 'Cerrar menú',
+  switchLang: 'Switch to English',
+  greeting: 'Hola, soy',
+  ctaProjects: 'Ver proyectos',
+  ctaContact: 'Contactar',
+  techLabel: 'Tecnologías',
+  education: 'Formación',
+  certifications: 'Certificaciones',
+  languages: 'Idiomas',
+  contactLead: '¿Tienes un proyecto o una oportunidad en mente? Escríbeme y conversamos.',
+  contactCta: 'Escríbeme un correo',
+  footer: 'Hecho con React y Vite.',
+}
+
+const profile = {
   name: 'Gerardo Alonso Lopez Gonzales',
   shortName: 'Gerardo Lopez',
   role: 'Desarrollador de Software · Coordinador Senior de TI',
   location: 'Lima, Perú',
-  email: 'Gerardo9.8@hotmail.com',
-  github: 'https://github.com/gerlopez-dev',
-  // Pega aquí la URL de tu perfil (p. ej. https://www.linkedin.com/in/tu-usuario).
-  // Mientras esté vacía, el enlace no se muestra.
-  linkedin: '',
+  ...contact,
   tagline:
     'Construyo y mantengo aplicaciones web en producción: del requerimiento al despliegue, con backend en Python y Java EE, bases de datos y cloud.',
 }
 
-export const about = [
+const about = [
   'Bachiller en Ingeniería de Sistemas (UPC) y titulado en Redes y Comunicaciones (TECSUP), con 2 años desarrollando y manteniendo aplicaciones web en producción y más de 7 años en TI.',
   'Tengo experiencia en el ciclo completo de desarrollo: requerimientos, backend, base de datos, pruebas, despliegue y documentación. Desarrollé el backend de mi tesis con Python y FastAPI (APIs REST) y trabajo con MySQL y SQL Server en entornos productivos.',
   'He trabajado con AWS (Lambda, API Gateway, S3) en proyectos académicos y manejo NGINX y Linux. Uso Git/GitHub en todos mis proyectos y herramientas de desarrollo asistido por IA en mi día a día.',
 ]
 
-export const stats = [
+const stats = [
   { value: '7+', label: 'años en TI' },
   { value: '10+', label: 'mejoras desplegadas end-to-end' },
   { value: '67k', label: 'horas/mes automatizadas' },
   { value: '110', label: 'usuarios administrados en 3 países' },
 ]
 
-export const experience = [
+const experience = [
   {
     company: 'Hapag-Lloyd Perú S.A.C.',
     role: 'Coordinador Senior de TI / Analista Programador',
@@ -72,7 +93,7 @@ export const experience = [
   },
 ]
 
-export const projects = [
+const projects = [
   {
     title: 'Detección de fraude bancario con Machine Learning',
     context: 'Tesis · UPC · 2025 - 2026',
@@ -124,7 +145,7 @@ export const projects = [
   },
 ]
 
-export const skills = [
+const skills = [
   {
     group: 'Backend',
     items: ['Python', 'FastAPI', 'APIs REST', 'Machine Learning', 'Java EE (JSP/JSF)', 'Visual Basic','Integraciones vía middleware'],
@@ -137,16 +158,18 @@ export const skills = [
   { group: 'Otros lenguajes', items: ['Kotlin (Android)', 'VBA', 'PowerShell'] },
 ]
 
-export const education = [
+const education = [
   { title: 'Ingeniería de Sistemas - Bachiller', place: 'UPC', period: '2024 - 2026' },
   { title: 'Técnico en Redes y Comunicaciones', place: 'TECSUP', period: '2016 - 2019' },
 ]
 
-export const certifications = [
+const certifications = [
   'Service Desk Leader',
 ]
 
-export const languages = [
+const languages = [
   { name: 'Español', level: 'Nativo' },
   { name: 'Inglés', level: 'Avanzado - uso profesional diario' },
 ]
+
+export default { ui, profile, about, stats, experience, projects, skills, education, certifications, languages }

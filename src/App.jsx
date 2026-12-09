@@ -1,36 +1,45 @@
-import { useEffect, useState } from 'react'
-import {
-  profile, about, stats, experience, projects, skills,
-  education, certifications, languages,
-} from './data.js'
+import { useEffect, useRef, useState } from 'react'
+import es from './content/es.js'
+import en from './content/en.js'
 import { techIcons, darkIcons } from './icons.js'
 
-function TechTag({ name }) {
-  const src = techIcons[name]
-  return (
-    <li>
-      {src && (
-        <img
-          src={src}
-          alt=""
-          className={`tech-icon ${darkIcons.has(src) ? 'tech-icon--dark' : ''}`}
-          width="16"
-          height="16"
-          loading="lazy"
-        />
-      )}
-      {name}
-    </li>
-  )
+const CONTENT = { es, en }
+const SECTIONS = [
+  { id: 'sobre-mi', key: 'about' },
+  { id: 'experiencia', key: 'experience' },
+  { id: 'proyectos', key: 'projects' },
+  { id: 'habilidades', key: 'skills' },
+  { id: 'contacto', key: 'contact' },
+]
+
+function readStoredLang() {
+  try {
+    const l = localStorage.getItem('lang')
+    return l === 'es' || l === 'en' ? l : null
+  } catch {
+    return null
+  }
 }
 
-const NAV = [
-  { id: 'sobre-mi', label: 'Sobre mí' },
-  { id: 'experiencia', label: 'Experiencia' },
-  { id: 'proyectos', label: 'Proyectos' },
-  { id: 'habilidades', label: 'Habilidades' },
-  { id: 'contacto', label: 'Contacto' },
-]
+function useLanguage() {
+  const [stored] = useState(readStoredLang)
+  const [lang, setLang] = useState(
+    () => stored || (navigator.language?.startsWith('en') ? 'en' : 'es'),
+  )
+  const [chosen, setChosen] = useState(Boolean(stored))
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.title = CONTENT[lang].ui.title
+  }, [lang])
+
+  const choose = (l) => {
+    setLang(l)
+    setChosen(true)
+    try { localStorage.setItem('lang', l) } catch { /* sin almacenamiento */ }
+  }
+  return { lang, chosen, choose }
+}
 
 function useTheme() {
   const [theme, setTheme] = useState(
@@ -52,7 +61,7 @@ function useActiveSection() {
       },
       { rootMargin: '-45% 0px -50% 0px' },
     )
-    NAV.forEach(({ id }) => {
+    SECTIONS.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (el) observer.observe(el)
     })
@@ -71,6 +80,7 @@ function Icon({ name }) {
     github: <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />,
     linkedin: <><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>,
     pin: <><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></>,
+    globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
   }
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -79,43 +89,106 @@ function Icon({ name }) {
   )
 }
 
-function Header() {
+function TechTag({ name }) {
+  const src = techIcons[name]
+  return (
+    <li>
+      {src && (
+        <img
+          src={src}
+          alt=""
+          className={`tech-icon ${darkIcons.has(src) ? 'tech-icon--dark' : ''}`}
+          width="16"
+          height="16"
+          loading="lazy"
+        />
+      )}
+      {name}
+    </li>
+  )
+}
+
+function LanguageDialog({ open, onChoose }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const d = ref.current
+    if (open && d && !d.open) d.showModal()
+    if (!open && d?.open) d.close()
+  }, [open])
+
+  return (
+    <dialog
+      ref={ref}
+      className="lang-dialog"
+      aria-labelledby="lang-dialog-title"
+      onCancel={(e) => e.preventDefault()}
+    >
+      <span className="lang-dialog__icon"><Icon name="globe" /></span>
+      <h2 id="lang-dialog-title">
+        Elige tu idioma
+        <span>Choose your language</span>
+      </h2>
+      <div className="lang-dialog__options">
+        <button className="lang-option" onClick={() => onChoose('es')} lang="es" autoFocus>
+          <strong>Español</strong>
+          <span>Ver en español</span>
+        </button>
+        <button className="lang-option" onClick={() => onChoose('en')} lang="en">
+          <strong>English</strong>
+          <span>View in English</span>
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+function Header({ t, lang, onLang }) {
   const [theme, toggleTheme] = useTheme()
   const [open, setOpen] = useState(false)
   const active = useActiveSection()
+  const other = lang === 'es' ? 'en' : 'es'
 
   return (
     <header className="header">
       <div className="container header__inner">
         <a href="#inicio" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark">GL</span>
-          <span className="brand__name">{profile.shortName}</span>
+          <span className="brand__name">{t.profile.shortName}</span>
         </a>
-        <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label="Principal">
-          {NAV.map(({ id, label }) => (
+        <nav className={`nav ${open ? 'nav--open' : ''}`} aria-label={t.ui.navLabel}>
+          {SECTIONS.map(({ id, key }) => (
             <a
               key={id}
               href={`#${id}`}
               className={active === id ? 'is-active' : ''}
               onClick={() => setOpen(false)}
             >
-              {label}
+              {t.ui.nav[key]}
             </a>
           ))}
         </nav>
         <div className="header__actions">
           <button
+            className="icon-btn lang-btn"
+            onClick={() => onLang(other)}
+            aria-label={t.ui.switchLang}
+            title={t.ui.switchLang}
+            lang={other}
+          >
+            {other.toUpperCase()}
+          </button>
+          <button
             className="icon-btn"
             onClick={toggleTheme}
-            aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
-            title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+            aria-label={theme === 'dark' ? t.ui.themeToLight : t.ui.themeToDark}
+            title={theme === 'dark' ? t.ui.themeToLight : t.ui.themeToDark}
           >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
           </button>
           <button
             className="icon-btn menu-btn"
             onClick={() => setOpen((o) => !o)}
-            aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+            aria-label={open ? t.ui.closeMenu : t.ui.openMenu}
             aria-expanded={open}
           >
             <Icon name={open ? 'close' : 'menu'} />
@@ -138,34 +211,35 @@ function Section({ id, title, kicker, children }) {
   )
 }
 
-function Hero() {
+function Hero({ t }) {
+  const { profile, ui } = t
   return (
     <section id="inicio" className="hero">
       <div className="container">
         <p className="hero__location"><Icon name="pin" /> {profile.location}</p>
         <h1 className="hero__title">
-          Hola, soy <span className="accent">{profile.shortName}</span>.
+          {ui.greeting} <span className="accent">{profile.shortName}</span>.
         </h1>
         <p className="hero__role">{profile.role}</p>
         <p className="hero__tagline">{profile.tagline}</p>
         <div className="hero__cta">
-          <a href="#proyectos" className="btn btn--primary">Ver proyectos</a>
-          <a href="#contacto" className="btn btn--ghost">Contactar</a>
+          <a href="#proyectos" className="btn btn--primary">{ui.ctaProjects}</a>
+          <a href="#contacto" className="btn btn--ghost">{ui.ctaContact}</a>
         </div>
       </div>
     </section>
   )
 }
 
-function About() {
+function About({ t }) {
   return (
-    <Section id="sobre-mi" kicker="01" title="Sobre mí">
+    <Section id="sobre-mi" kicker="01" title={t.ui.nav.about}>
       <div className="about">
         <div className="about__text">
-          {about.map((p) => <p key={p}>{p}</p>)}
+          {t.about.map((p) => <p key={p}>{p}</p>)}
         </div>
         <dl className="stats">
-          {stats.map((s) => (
+          {t.stats.map((s) => (
             <div key={s.label} className="stat">
               <dt>{s.label}</dt>
               <dd>{s.value}</dd>
@@ -177,11 +251,11 @@ function About() {
   )
 }
 
-function Experience() {
+function Experience({ t }) {
   return (
-    <Section id="experiencia" kicker="02" title="Experiencia">
+    <Section id="experiencia" kicker="02" title={t.ui.nav.experience}>
       <ol className="timeline">
-        {experience.map((job) => (
+        {t.experience.map((job) => (
           <li key={job.company + job.period} className="timeline__item">
             <div className="timeline__head">
               <h3>{job.role}</h3>
@@ -198,11 +272,11 @@ function Experience() {
   )
 }
 
-function Projects() {
+function Projects({ t }) {
   return (
-    <Section id="proyectos" kicker="03" title="Proyectos">
+    <Section id="proyectos" kicker="03" title={t.ui.nav.projects}>
       <div className="grid">
-        {projects.map((p) => (
+        {t.projects.map((p) => (
           <article key={p.title} className="card">
             <p className="card__context">{p.context}</p>
             <h3 className="card__title">{p.title}</h3>
@@ -210,8 +284,8 @@ function Projects() {
             <ul className="bullets bullets--compact">
               {p.highlights.map((h) => <li key={h}>{h}</li>)}
             </ul>
-            <ul className="tags" aria-label="Tecnologías">
-              {p.tags.map((t) => <TechTag key={t} name={t} />)}
+            <ul className="tags" aria-label={t.ui.techLabel}>
+              {p.tags.map((tag) => <TechTag key={tag} name={tag} />)}
             </ul>
           </article>
         ))}
@@ -220,11 +294,12 @@ function Projects() {
   )
 }
 
-function Skills() {
+function Skills({ t }) {
+  const { ui } = t
   return (
-    <Section id="habilidades" kicker="04" title="Habilidades">
+    <Section id="habilidades" kicker="04" title={ui.nav.skills}>
       <div className="skills">
-        {skills.map((s) => (
+        {t.skills.map((s) => (
           <div key={s.group} className="skills__group">
             <h3>{s.group}</h3>
             <ul className="tags">
@@ -235,9 +310,9 @@ function Skills() {
       </div>
       <div className="extras">
         <div className="card">
-          <h3 className="card__title">Formación</h3>
+          <h3 className="card__title">{ui.education}</h3>
           <ul className="plain">
-            {education.map((e) => (
+            {t.education.map((e) => (
               <li key={e.title}>
                 <strong>{e.title}</strong>
                 <span>{e.place} · {e.period}</span>
@@ -246,15 +321,15 @@ function Skills() {
           </ul>
         </div>
         <div className="card">
-          <h3 className="card__title">Certificaciones</h3>
+          <h3 className="card__title">{ui.certifications}</h3>
           <ul className="bullets bullets--compact">
-            {certifications.map((c) => <li key={c}>{c}</li>)}
+            {t.certifications.map((c) => <li key={c}>{c}</li>)}
           </ul>
         </div>
         <div className="card">
-          <h3 className="card__title">Idiomas</h3>
+          <h3 className="card__title">{ui.languages}</h3>
           <ul className="plain">
-            {languages.map((l) => (
+            {t.languages.map((l) => (
               <li key={l.name}><strong>{l.name}</strong><span>{l.level}</span></li>
             ))}
           </ul>
@@ -264,7 +339,8 @@ function Skills() {
   )
 }
 
-function Contact() {
+function Contact({ t }) {
+  const { profile, ui } = t
   const links = [
     { icon: 'mail', label: profile.email, href: `mailto:${profile.email}` },
     { icon: 'github', label: 'GitHub', href: profile.github },
@@ -272,13 +348,11 @@ function Contact() {
   ].filter(Boolean)
 
   return (
-    <Section id="contacto" kicker="05" title="Contacto">
+    <Section id="contacto" kicker="05" title={ui.nav.contact}>
       <div className="contact">
-        <p className="contact__lead">
-          ¿Tienes un proyecto o una oportunidad en mente? Escríbeme y conversamos.
-        </p>
+        <p className="contact__lead">{ui.contactLead}</p>
         <a href={`mailto:${profile.email}`} className="btn btn--primary btn--lg">
-          <Icon name="mail" /> Escríbeme un correo
+          <Icon name="mail" /> {ui.contactCta}
         </a>
         <ul className="contact__links">
           {links.map((l) => (
@@ -295,21 +369,25 @@ function Contact() {
 }
 
 export default function App() {
+  const { lang, chosen, choose } = useLanguage()
+  const t = CONTENT[lang]
+
   return (
     <>
-      <a href="#sobre-mi" className="skip-link">Saltar al contenido</a>
-      <Header />
+      <LanguageDialog open={!chosen} onChoose={choose} />
+      <a href="#sobre-mi" className="skip-link">{t.ui.skip}</a>
+      <Header t={t} lang={lang} onLang={choose} />
       <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Contact />
+        <Hero t={t} />
+        <About t={t} />
+        <Experience t={t} />
+        <Projects t={t} />
+        <Skills t={t} />
+        <Contact t={t} />
       </main>
       <footer className="footer">
         <div className="container">
-          © {new Date().getFullYear()} {profile.name}. Hecho con React y Vite.
+          © {new Date().getFullYear()} {t.profile.name}. {t.ui.footer}
         </div>
       </footer>
     </>

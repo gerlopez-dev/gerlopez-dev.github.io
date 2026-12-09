@@ -11,7 +11,7 @@ npm run build    # genera dist/
 npm run preview  # sirve dist/ localmente
 ```
 
-El contenido (experiencia, proyectos, habilidades, contacto) está en `src/data.js`.
+El contenido (experiencia, proyectos, habilidades, contacto) está en `src/content/es.js` (español) y `src/content/en.js` (inglés).
 
 ## Despliegue
 
