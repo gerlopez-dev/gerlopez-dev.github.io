@@ -23,6 +23,9 @@ import netbeans from 'devicon/icons/netbeans/netbeans-original.svg'
 import jira from 'devicon/icons/jira/jira-original.svg'
 import kotlin from 'devicon/icons/kotlin/kotlin-original.svg'
 import powershell from 'devicon/icons/powershell/powershell-original.svg'
+import react from 'devicon/icons/react/react-original.svg'
+import n8n from 'devicon/icons/n8n/n8n-original.svg'
+import swift from 'devicon/icons/swift/swift-original.svg'
 
 // Íconos oscuros que necesitan aclararse en modo oscuro.
 export const darkIcons = new Set([github, aws, mysql, sqlserver, linux])
@@ -56,4 +59,8 @@ export const techIcons = {
   Jira: jira,
   'Kotlin (Android)': kotlin,
   PowerShell: powershell,
+  React: react,
+  n8n: n8n,
+  'Swift / SwiftUI (conocimientos)': swift,
+  'Swift / SwiftUI (knowledge)': swift,
 }

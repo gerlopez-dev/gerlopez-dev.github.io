@@ -321,6 +321,17 @@ function Skills({ t }) {
           </ul>
         </div>
         <div className="card">
+          <h3 className="card__title">{ui.training}</h3>
+          <ul className="plain">
+            {t.training.map((c) => (
+              <li key={c.title}>
+                <strong>{c.title}</strong>
+                <span>{c.place} · {c.period}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card">
           <h3 className="card__title">{ui.certifications}</h3>
           <ul className="bullets bullets--compact">
             {t.certifications.map((c) => <li key={c}>{c}</li>)}
@@ -354,6 +365,11 @@ function Contact({ t }) {
         <a href={`mailto:${profile.email}`} className="btn btn--primary btn--lg">
           <Icon name="mail" /> {ui.contactCta}
         </a>
+        {profile.linkedin && (
+          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn btn--ghost btn--lg contact__linkedin">
+            <Icon name="linkedin" /> LinkedIn
+          </a>
+        )}
         <ul className="contact__links">
           {links.map((l) => (
             <li key={l.href}>

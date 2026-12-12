@@ -18,6 +18,7 @@ const ui = {
   ctaContact: 'Contactar',
   techLabel: 'Tecnologías',
   education: 'Formación',
+  training: 'Formación complementaria',
   certifications: 'Certificaciones',
   languages: 'Idiomas',
   contactLead: '¿Tienes un proyecto o una oportunidad en mente? Escríbeme y conversamos.',
@@ -28,7 +29,7 @@ const ui = {
 const profile = {
   name: 'Gerardo Alonso Lopez Gonzales',
   shortName: 'Gerardo Lopez',
-  role: 'Desarrollador de Software · Coordinador Senior de TI',
+  role: 'Desarrollador de Software · Automatización e IA',
   location: 'Lima, Perú',
   ...contact,
   tagline:
@@ -38,7 +39,8 @@ const profile = {
 const about = [
   'Bachiller en Ingeniería de Sistemas (UPC) y titulado en Redes y Comunicaciones (TECSUP), con 2 años desarrollando y manteniendo aplicaciones web en producción y más de 7 años en TI.',
   'Tengo experiencia en el ciclo completo de desarrollo: requerimientos, backend, base de datos, pruebas, despliegue y documentación. Desarrollé el backend de mi tesis con Python y FastAPI (APIs REST) y trabajo con MySQL y SQL Server en entornos productivos.',
-  'He trabajado con AWS (Lambda, API Gateway, S3) en proyectos académicos y manejo NGINX y Linux. Uso Git/GitHub en todos mis proyectos y herramientas de desarrollo asistido por IA en mi día a día.',
+  'He trabajado con AWS (Lambda, API Gateway, S3) en proyectos académicos y manejo NGINX y Linux. Uso Git/GitHub en todos mis proyectos.',
+  'Construyo automatizaciones y agentes con IA (n8n, APIs de LLM, webhooks) y uso Claude Code a diario para desarrollar. Tengo formación en agentes de IA con Microsoft Foundry y conocimientos de Microsoft Copilot Studio.',
 ]
 
 const stats = [
@@ -95,6 +97,19 @@ const experience = [
 
 const projects = [
   {
+    title: 'Recepcionista con IA para una clínica dental',
+    context: 'Proyecto personal · 2026',
+    description:
+      'Flujo en n8n que recibe solicitudes de pacientes por formulario, las clasifica con un LLM (Google Gemini) en urgencia, cita, precios u otro, redacta la respuesta y escala las urgencias al personal por correo.',
+    highlights: [
+      'El LLM solo clasifica y redacta; el resto es determinista',
+      'Validación de JSON con fallback seguro (try/catch)',
+      'Enrutamiento de urgencias con regla IF',
+      'Respuestas y alertas automáticas por SMTP',
+    ],
+    tags: ['n8n', 'Google Gemini', 'LLM', 'JavaScript', 'Webhooks', 'SMTP'],
+  },
+  {
     title: 'Detección de fraude bancario con Machine Learning',
     context: 'Tesis · UPC · 2025 - 2026',
     description:
@@ -128,8 +143,10 @@ const projects = [
       'Algoritmos de validación y procesamiento de registros',
       'Adoptado por otras filiales de Hapag-Lloyd en Latinoamérica',
       'Menos errores de registro manual',
+      'Cloud flows desatendidos para ~100 usuarios: triggers programados y por evento (listas de SharePoint, formularios)',
+      'Conectores de SharePoint, Outlook/Exchange y Teams, aprobaciones (Approvals) y llamadas HTTP',
     ],
-    tags: ['Visual Basic', 'VBA', 'Power Automate', 'Algoritmos'],
+    tags: ['Visual Basic', 'VBA', 'Power Automate', 'Algoritmos', 'SharePoint', 'Approvals', 'HTTP'],
   },
   {
     title: 'Aplicación web TICKETS',
@@ -150,17 +167,27 @@ const skills = [
     group: 'Backend',
     items: ['Python', 'FastAPI', 'APIs REST', 'Machine Learning', 'Java EE (JSP/JSF)', 'Visual Basic','Integraciones vía middleware'],
   },
-  { group: 'Frontend', items: ['JavaScript', 'HTML5', 'CSS3', 'Angular', 'JSF / PrimeFaces'] },
+  { group: 'Frontend', items: ['JavaScript', 'HTML5', 'CSS3', 'Angular', 'React', 'JSF / PrimeFaces'] },
+  { group: 'IA y Automatización', items: ['Power Automate (cloud flows)', 'n8n', 'APIs de LLM (Gemini)', 'Webhooks', 'Claude Code', 'Microsoft Foundry (formación)', 'Copilot Studio (conocimientos)'] },
+  { group: 'Móvil', items: ['Kotlin (Android)', 'Swift / SwiftUI (conocimientos)'] },
   { group: 'Bases de datos', items: ['MySQL', 'SQL Server', 'SQL (DDL/DML)', 'Procedimientos almacenados (stored procedures)', 'Scripts de migración'] },
   { group: 'Cloud y SO', items: ['AWS (Lambda, API Gateway, S3, RDS) - académico', 'Azure / Entra ID', 'Linux'] },
   { group: 'Herramientas', items: ['Git y GitHub', 'NGINX', 'Payara', 'VS Code', 'Visual Studio', 'Jupyter', 'Anaconda', 'NetBeans', 'MySQL Workbench', 'SQL Server Management Studio','Power Platform', 'IA para desarrollo'] },
   { group: 'Metodologías', items: ['Scrum', 'Kanban', 'Jira', 'SDLC', 'UAT', 'Documentación técnica'] },
-  { group: 'Otros lenguajes', items: ['Kotlin (Android)', 'VBA', 'PowerShell'] },
+  { group: 'Otros lenguajes', items: ['VBA', 'PowerShell'] },
 ]
 
 const education = [
   { title: 'Ingeniería de Sistemas - Bachiller', place: 'UPC', period: '2024 - 2026' },
   { title: 'Técnico en Redes y Comunicaciones', place: 'TECSUP', period: '2016 - 2019' },
+]
+
+const training = [
+  {
+    title: 'Curso Power Apps y Power Automate - Nivel Avanzado',
+    place: 'Levo Learning Center, Microsoft Learning Partner',
+    period: '2024',
+  },
 ]
 
 const certifications = [
@@ -172,4 +199,4 @@ const languages = [
   { name: 'Inglés', level: 'Avanzado - uso profesional diario' },
 ]
 
-export default { ui, profile, about, stats, experience, projects, skills, education, certifications, languages }
+export default { ui, profile, about, stats, experience, projects, skills, education, training, certifications, languages }
